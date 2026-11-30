@@ -28,11 +28,11 @@
                 <svg class="dropdown-chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
               <ul class="nav-dropdown-menu" id="works-dropdown" role="listbox" data-open="false">
-                <li role="none"><a href="patient-portal.html" class="nav-dropdown-item" role="option"><span class="nav-dropdown-item-num">01</span>Healthcare UX/UI</a></li>
+                <li role="none"><a href="poster-series.html" class="nav-dropdown-item" role="option"><span class="nav-dropdown-item-num">01</span>Branding</a></li>
                 <li role="none"><a href="sva-film-logo.html" class="nav-dropdown-item" role="option"><span class="nav-dropdown-item-num">02</span>Logo/Identity</a></li>
                 <li role="none"><a href="thesis-book.html" class="nav-dropdown-item" role="option"><span class="nav-dropdown-item-num">03</span>Editorial Book</a></li>
                 <li role="none"><a href="capstone-zine.html" class="nav-dropdown-item" role="option"><span class="nav-dropdown-item-num">04</span>Print/Editorial</a></li>
-                <li role="none"><a href="poster-series.html" class="nav-dropdown-item" role="option"><span class="nav-dropdown-item-num">05</span>Branding</a></li>
+                <li role="none"><a href="patient-portal.html" class="nav-dropdown-item" role="option"><span class="nav-dropdown-item-num">05</span>Healthcare UX/UI</a></li>
               </ul>
             </li>
             <li role="none"><a href="../about.html" class="nav-link">About</a></li>
@@ -63,9 +63,8 @@
           <span class="tag tag--red">Print</span>
           <span class="tag">Zine</span>
           <span class="tag">Risograph</span>
-          <span class="tag">MFA Capstone</span>
         </div>
-        <h1 class="project-page-title" id="project-title">Object(ified) — Capstone Zine</h1>
+        <h1 class="project-page-title" id="project-title">Object(ified) Print Publication</h1>
         <p class="project-page-overview">
           What began as an allegorical essay about the objectification of the female form led to <em>Object(ified)</em> — a Risograph-printed zine produced as my MFA capstone at Pratt Institute. A visual essay that weaves together Western representations of the female form throughout history, and situates them within the digital landscape of today.
         </p>
@@ -101,12 +100,23 @@
           <span class="case-section-num">02</span>
           <h2 class="case-section-title" id="cs-02">Form</h2>
         </div>
-        <p class="case-text">
-          <strong>What is a zine?</strong> A zine is a small, self-published work of original or appropriated images. It is usually printed using a photocopier, so it can be inexpensively produced for mass circulation. Zines have served as a significant medium of communication for marginalized voices. By embracing the "DIY" philosophy of zine-making, it is possible to circumvent traditional publishing houses and graphic design conventions.
-        </p>
-        <p class="case-text">
-          <strong>What is a Riso?</strong> The Riso machine is a cross between screenprinting and a photocopier. Unlike laser or inkjet printing, the riso uses vibrant inks that are semi-opaque and often come in metallic or fluorescent colors. It is also possible to print high-volumes in a short period of time — making Risograph printing more sustainable, accessible, and affordable than traditional publishing and printing.
-        </p>
+        <style>
+          .form-disclosure { border-bottom: 1px solid var(--border); margin-bottom: 0; }
+          .form-disclosure summary { list-style: none; cursor: pointer; padding: 1rem 0; display: flex; justify-content: space-between; align-items: center; }
+          .form-disclosure summary::-webkit-details-marker { display: none; }
+          .form-disclosure summary strong { font-size: 1rem; }
+          .form-disclosure summary::after { content: '+'; font-size: 1.25rem; font-weight: 300; color: var(--text-muted); transition: transform 0.2s; flex-shrink: 0; }
+          .form-disclosure[open] summary::after { content: '−'; }
+          .form-disclosure .disclosure-body { padding: 0 0 1.25rem; margin: 0; }
+        </style>
+        <details class="form-disclosure">
+          <summary><strong>What is a zine?</strong></summary>
+          <p class="case-text disclosure-body">A zine is a small, self-published work of original or appropriated images. It is usually printed using a photocopier, so it can be inexpensively produced for mass circulation. Zines have served as a significant medium of communication for marginalized voices. By embracing the "DIY" philosophy of zine-making, it is possible to circumvent traditional publishing houses and graphic design conventions.</p>
+        </details>
+        <details class="form-disclosure">
+          <summary><strong>What is a Riso?</strong></summary>
+          <p class="case-text disclosure-body">The Riso machine is a cross between screenprinting and a photocopier. Unlike laser or inkjet printing, the riso uses vibrant inks that are semi-opaque and often come in metallic or fluorescent colors. It is also possible to print high-volumes in a short period of time — making Risograph printing more sustainable, accessible, and affordable than traditional publishing and printing.</p>
+        </details>
       </section>
 
       <!-- 03 TYPOGRAPHY & LAYOUT -->
@@ -201,6 +211,28 @@
             transition: transform 0.4s ease;
           }
           .spreads-grid figure:hover img { transform: scale(1.03); }
+          .spread-zoom-overlay {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 500;
+            max-width: min(80vw, 900px);
+            max-height: 80vh;
+            pointer-events: none;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+            border-radius: 6px;
+            overflow: hidden;
+            background: #000;
+          }
+          .spread-zoom-overlay img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+          }
+          .spread-zoom-overlay.visible { display: block; }
           @media (max-width: 680px) {
             .spreads-grid { grid-template-columns: repeat(3, 1fr); }
           }
@@ -219,6 +251,25 @@
           <figure aria-label="Spread 11"><img src="../images/projects/capstone-zine/Zine_Spread_11.jpg" alt="Object(ified) zine spread 11"></figure>
           <figure aria-label="Spread 12"><img src="../images/projects/capstone-zine/Zine_Spread_12.jpg" alt="Object(ified) zine spread 12"></figure>
         </div>
+        <script>
+          (function() {
+            var overlay = document.createElement('div');
+            overlay.className = 'spread-zoom-overlay';
+            var overlayImg = document.createElement('img');
+            overlay.appendChild(overlayImg);
+            document.body.appendChild(overlay);
+            document.querySelectorAll('.spreads-grid figure').forEach(function(fig) {
+              var img = fig.querySelector('img');
+              fig.addEventListener('mouseenter', function() {
+                overlayImg.src = img.src;
+                overlay.classList.add('visible');
+              });
+              fig.addEventListener('mouseleave', function() {
+                overlay.classList.remove('visible');
+              });
+            });
+          })();
+        </script>
       </section>
 
       <!-- 08 REFLECTION -->

@@ -236,7 +236,7 @@ h1, h2, h3, h4, h5, h6 {
 .nav-link:hover { color: var(--blue); }
 .nav-link:hover::after,
 .nav-link.active::after { transform: scaleX(1); }
-.nav-link.active { color: var(--blue); font-weight: 600; }
+.nav-link.active { color: var(--blue); }
 
 /* Bold on click */
 .nav-link:active { font-weight: 700; }
@@ -720,7 +720,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Case study sections */
 .case-section {
-  padding: 5rem 0;
+  padding: 2.5rem 0;
   border-bottom: 1px solid var(--border);
 }
 .case-section:last-of-type { border-bottom: none; }
@@ -729,7 +729,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: baseline;
   gap: 1.25rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
 }
 .case-section-num {
   font-family: var(--font-display);
@@ -955,7 +955,7 @@ figcaption {
    ============================================================ */
 
 .art-hero {
-  padding-top: 8rem;
+  padding-top: 1.5rem;
   padding-bottom: 3.5rem;
   border-bottom: 1px solid var(--border);
 }
